@@ -1,10 +1,15 @@
-#[derive(Debug, Clone, PartialEq)]
+// >>> CAMBIO: Importación de traits de serde para deserializar el JSON del AST
+use serde::{Deserialize, Serialize};
+// <<< FIN CAMBIO
+
+// >>> CAMBIO: Se agrega Serialize y Deserialize a todas las estructuras y enums
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Ubicacion {
-    pub linea: usize;
-    pub columna: usize;
+    pub linea: usize,
+    pub columna: usize,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum TipoDato {
     Entero,
     Flotante,
@@ -14,21 +19,32 @@ pub enum TipoDato {
     Desconocido,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum OperadorBinario {
-    Suma, Resta, Multiplicacion, Division, Modulo, Igualdad, MayorQue, MenorQue, YLogico, OLogico,
+    Suma,
+    Resta,
+    Multiplicacion,
+    Division,
+    Modulo,
+    Igualdad,
+    MayorQue,
+    MenorQue,
+    YLogico,
+    OLogico,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum Expresion {
+    // >>> CAMBIO: Corregido el tipo flotante de i64 a f64
     LiteralEntero(i64, Ubicacion),
-    LiteralFlotante(i64, Ubicacion),
+    LiteralFlotante(f64, Ubicacion),
     LiteralTexto(String, Ubicacion),
-    LiteralBooleano(Bool, Ubicacion),
+    LiteralBooleano(bool, Ubicacion),
+    // <<< FIN CAMBIO
 
     Identificador {
         nombre: String,
-        ubicacion: Ubicacion;
+        ubicacion: Ubicacion,
     },
 
     OperacionBinaria {
@@ -45,7 +61,7 @@ pub enum Expresion {
     },
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum Instruccion {
     DeclaracionVariable {
         nombre: String,
@@ -86,21 +102,24 @@ pub enum Instruccion {
     },
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Programa {
     pub instrucciones: Vec<Instruccion>,
 }
+// <<< FIN CAMBIO DE DERIVES EN AST
 
 impl Expresion {
     pub fn ubicacion(&self) -> Ubicacion {
         match self {
-            EXpresion::LiteralEntero(_, u) => u.clone(),
-            EXpresion::LiteralFlotante(_, u) => u.clone(),
-            EXpresion::LiteralTexto(_, u) => u.clone(),
-            EXpresion::LiteralBooleano(_, u) => u.clone(),
-            Expresion::Identificador {ubicacion, .. } => ubicacion.clone(),
-            Expresion::OperacionBinaria {ubicacion, .. } => ubicacion.clone(),
-            Expresion::LlamadaFuncion {ubicacion, .. } => ubicacion.clone(),
+            // >>> CAMBIO: Corregido Typo "EXpresion" por "Expresion"
+            Expresion::LiteralEntero(_, u) => u.clone(),
+            Expresion::LiteralFlotante(_, u) => u.clone(),
+            Expresion::LiteralTexto(_, u) => u.clone(),
+            Expresion::LiteralBooleano(_, u) => u.clone(),
+            Expresion::Identificador { ubicacion, .. } => ubicacion.clone(),
+            Expresion::OperacionBinaria { ubicacion, .. } => ubicacion.clone(),
+            Expresion::LlamadaFuncion { ubicacion, .. } => ubicacion.clone(),
+            // <<< FIN CAMBIO
         }
     }
-}
+    }
