@@ -1,8 +1,12 @@
-#[derive(Debug, Clone, PartialEq)]
+// >>> CAMBIO: Importación y derive de serde para poder serializar los errores si se requiere
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum SemanticError {
     RedeclaredVariable { name: String },
     UndeclaredVariable { name: String },
 }
+// <<< FIN CAMBIO
 
 impl std::fmt::Display for SemanticError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -15,4 +19,4 @@ impl std::fmt::Display for SemanticError {
             }
         }
     }
-}
+    }
